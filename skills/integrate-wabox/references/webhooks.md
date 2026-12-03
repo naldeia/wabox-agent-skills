@@ -26,7 +26,7 @@ Envelope comum: `{ type, event_id, instance_id, momment (epoch ms), … }`.
 }
 ```
 
-Campos opcionais de grupo (`participant_*`), citação (`reference_message_id`) menções (`mentioned: [{ phone, lid }]`, quem o texto/legenda cita com `@<dígitos do número ou do LID>`) e origem do anúncio (`referral` com `source_id`, `source_type`, `ctwa_clid`, `headline`… no formato do `referral` da API oficial da Meta, na mensagem de quem veio por anúncio Click to WhatsApp) só aparecem quando aplicáveis. Mensagens normalmente têm um bloco de conteúdo; notificações e placeholders podem não ter nenhum. Não exija `text`/mídia em todo evento.
+Campos opcionais de grupo (`participant_*`), citação (`reference_message_id`) menções (`mentioned: [{ phone, lid }]`, quem o texto/legenda cita com `@<dígitos do número ou do LID>`) origem do anúncio (`referral` com `source_id`, `source_type`, `ctwa_clid`, `headline`… no formato do `referral` da API oficial da Meta, na mensagem de quem veio por anúncio Click to WhatsApp) e status respondido (`quoted_message` com `phone: "status@broadcast"`, `participant_phone`, `from_me` e o conteúdo do status em `text`/`image`/`video`; a imagem completa em `url` enquanto o status existe e a miniatura em `thumbnail_url`) só aparecem quando aplicáveis. Mensagens normalmente têm um bloco de conteúdo; notificações e placeholders podem não ter nenhum. Não exija `text`/mídia em todo evento.
 
 Blocos de conteúdo:
 

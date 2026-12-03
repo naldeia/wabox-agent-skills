@@ -49,7 +49,7 @@ Não há `Idempotency-Key`, mas nos envios `custom_message_id` cumpre esse papel
 | --- | --- |
 | `phone_not_on_whatsapp` | Número sem WhatsApp (ou na forma errada do nono dígito). Envie com `verify_phone: true` ou confira antes com `GET /phone-exists/{phone}` |
 | `media_download_failed` | URL não pública/lenta. Use URL pública ou base64 |
-| `media_invalid` | Acima de 16 MB (mídia) / 100 MB (documento) ou formato não aceito (sticker precisa ser WebP sem ffmpeg) |
+| `media_invalid` | Acima de 16 MB (mídia) / 100 MB (documento) ou formato não aceito (sticker precisa ser WebP sem ffmpeg; WebP animado só vai por `/send-sticker`, nunca por `/send-image`) |
 | `message_not_found` | Encaminhamento/edição de legenda fora do cache, ou voto sem o segredo da enquete original. Não transforme automaticamente uma edição/reação em nova mensagem; ofereça alternativa conforme a ação |
 | `send_timeout` | Aparelho não confirmou. A mensagem pode ter saído. Espere `message_status` antes de reenviar |
 | `shadow_ban` | WhatsApp aceita mas não entrega. Pare os envios e deixe o número descansar |

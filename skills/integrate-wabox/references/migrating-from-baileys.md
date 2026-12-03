@@ -33,6 +33,7 @@ Converta os JIDs guardados uma vez (função `jidToPhone`) em vez de espalhar `r
 | `message.conversation` / `extendedTextMessage` | `text.message` |
 | `imageMessage`/`videoMessage`/`audioMessage`/`documentMessage`/`stickerMessage` + `downloadMediaMessage()` | bloco `image`/`video`/`audio`/`document`/`sticker` já com `url` assinada (expira em 24 h; copie para o seu storage). Sem descriptografia do seu lado |
 | `contextInfo.stanzaId` (citação) | `reference_message_id` |
+| `contextInfo.quotedMessage` de resposta a status (`remoteJid: status@broadcast`) | `quoted_message` com `participant_phone`, `from_me` e o status em `text`/`image`/`video`, já com `url`/`thumbnail_url` (sem baixar nada do seu lado). Citação de mensagem comum só traz `reference_message_id` |
 | `contextInfo.mentionedJid` | `mentioned: [{ phone, lid }]` (no envio, `mentioned: ["<número ou lid>"]`) |
 | `contextInfo.externalAdReply` (anúncio Click to WhatsApp) | `referral` com os campos da API oficial da Meta: `sourceId` → `source_id`, `sourceType` → `source_type`, `sourceUrl` → `source_url`, `ctwaClid` → `ctwa_clid`, `title` → `headline`, `body`, `media_type` (`image`/`video`), `image_url`/`video_url`/`thumbnail_url`; sem o `thumbnail` binário |
 | `protocolMessage` REVOKE | `notification: "REVOKE"` · edição vira `is_edit: true` com o mesmo `message_id` |
